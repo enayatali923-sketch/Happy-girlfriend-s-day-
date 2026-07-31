@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World!</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day, My Cookie! ❤️</title>
+    
+    <!-- Google Fonts for Stylish Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ==================== GLOBAL STYLES ==================== */
+        :root {
+            --bg-black: #0a0a0c;
+            --card-bg: #141419;
+            --accent-gold: #d4af37;
+            --accent-rose: #e84393;
+            --text-light: #f5f5f7;
+            --text-muted: #a1a1a6;
+            --font-serif: 'Cinzel', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Background Glow */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 30%, rgba(232, 67, 147, 0.08) 0%, rgba(10, 10, 12, 1) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ==================== INTRO CURTAIN SCREEN ==================== */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .envelope-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(232, 67, 147, 0.2);
+            max-width: 450px;
+            width: 90%;
+            transform: scale(1);
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 15px rgba(232, 67, 147, 0.2); }
+            100% { box-shadow: 0 0 35px rgba(232, 67, 147, 0.5), 0 0 10px rgba(212, 175, 55, 0.3); }
+        }
+
+        .intro-title {
+            font-family: var(--font-script);
+            font-size: 3.5rem;
+            color: var(--accent-rose);
+            margin-bottom: 10px;
+        }
+
+        .intro-subtitle {
+            font-family: var(--font-serif);
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, var(--accent-rose), #b2bec3);
+            background: linear-gradient(135deg, #e84393, #d4af37);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-family: var(--font-serif);
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(232, 67, 147, 0.4);
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.6);
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        #main-content {
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 20px;
+        }
+
+        .nicknames-banner {
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .main-title {
+            font-family: var(--font-script);
+            font-size: 4.5rem;
+            color: var(--accent-rose);
+            line-height: 1.1;
+            text-shadow: 0 0 20px rgba(232, 67, 147, 0.3);
+        }
+
+        .sub-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        .section-heading {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* ==================== POETRY SECTION ==================== */
+        .poem-container {
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: #e0e0e0;
+            font-style: italic;
+            white-space: pre-line;
+            line-height: 2.2;
+        }
+
+        .poem-highlight {
+            color: var(--accent-rose);
+            font-family: var(--font-script);
+            font-size: 2.2rem;
+            font-style: normal;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* ==================== TIMELINE ==================== */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+            width: 50%;
+            padding: 0 20px;
+        }
+
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; text-align: left; }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--accent-rose);
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;
+            box-shadow: 0 0 10px var(--accent-rose);
+        }
+
+        .left .timeline-dot { right: -8px; }
+        .right .timeline-dot { left: -8px; }
+
+        .timeline-date {
+            font-family: var(--font-serif);
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .timeline-content {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* ==================== MINI GAMES & QUIZ ==================== */
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quiz-option:hover {
+            background: rgba(232, 67, 147, 0.15);
+            border-color: var(--accent-rose);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            background: rgba(46, 204, 113, 0.2) !important;
+            border-color: #2ecc71 !important;
+            color: #2ecc71;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(231, 76, 60, 0.2) !important;
+            border-color: #e74c3c !important;
+            color: #e74c3c;
+        }
+
+        /* Catch the Momos Game */
+        #game-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            touch-action: none;
+        }
+
+        .game-score {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-family: var(--font-serif);
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            z-index: 10;
+        }
+
+        .start-game-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent-rose);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-family: var(--font-serif);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* Catch Game Objects */
+        .momo-item {
+            position: absolute;
+            font-size: 2rem;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .basket {
+            position: absolute;
+            bottom: 10px;
+            width: 80px;
+            height: 15px;
+            background: var(--accent-gold);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent-rose);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-title { font-size: 3.2rem; }
+            .intro-title { font-size: 2.8rem; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; text-align: left !important; }
+            .timeline-item.right { left: 0; }
+            .left .timeline-dot, .right .timeline-dot { left: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <!-- 1. INTRO / CURTAIN OPENING SCREEN -->
+    <div id="intro-screen">
+        <div class="envelope-box">
+            <p class="intro-subtitle">A Special Message For</p>
+            <h1 class="intro-title">My Gungun</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">
+                Happy Girlfriend Day, my love. I built a tiny world for you right here...
+            </p>
+            <button class="open-btn" onclick="openWebsite()">ENTER OUR WORLD ✨</button>
+        </div>
+    </div>
+
+    <!-- 2. MAIN WEBSITE CONTENT -->
+    <div id="main-content">
+
+        <!-- HEADER -->
+        <header>
+            <div class="nicknames-banner">Baby • Buggu • Jaanu • My Cookie • Future Wifey</div>
+            <h1 class="main-title">Happy Girlfriend Day</h1>
+            <p class="sub-title">To the girl who holds my entire heart in her hands.</p>
+        </header>
+
+        <!-- POETRIC DEDICATION SECTION -->
+        <section class="section-card">
+            <h2 class="section-heading">Beyond Words</h2>
+            <div class="poem-container">
+                They say perfection is a myth, but then I look at you.
+                In your dark aesthetic, elegant and bold,
+                You wear the color black like a starry midnight canvas.
+                
+                <span class="poem-highlight">Your Eyes & Your Lips</span>
+                
+                Your eyes hold galaxies I could lose myself in forever,
+                Your hair flows like poetry written by the stars.
+                And your lips... a sweet temptation,
+                A divine magic I wish I could kiss every single second of the day.
+                
+                You are my endless journey, my favorite destination,
+                My traveler heart, and my ultimate home.
+            </div>
+        </section>
+
+        <!-- OUR STORY TIMELINE -->
+        <section class="section-card">
+            <h2 class="section-heading">Our Unbreakable Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">The Beginning</div>
+                    <div class="timeline-content">We first met and started as best friends, completely unaware of how deeply our souls would align.</div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Falling For You</div>
+                    <div class="timeline-content">I fell in love with you first. Shortly after, you confessed that your heart belonged to me too.</div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">December 11, 2024</div>
+                    <div class="timeline-content">Our official Anniversary date! The moment we bound our worlds together.</div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Through The Storms</div>
+                    <div class="timeline-content">We faced struggles and even separated for a little while... but true love always finds its way back home.</div>
+                </div>
+            </div>
+            <p style="text-align: center; color: var(--accent-gold); font-family: var(--font-serif); margin-top: 20px;">
+                "No matter where life takes us, you will forever be the absolute best memory of my life."
+            </p>
+        </section>
+
+        <!-- MINI GAME: CATCH THE MOMOS -->
+        <section class="section-card">
+            <h2 class="section-heading">Game 1: Catch Momos For Cookie! 🥟</h2>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                Since you love eating momos more than anything, catch as many as you can! (Move mouse/finger to control)
+            </p>
+            <div id="game-canvas-container">
+                <div class="game-score" id="score-display">Momos Caught: 0</div>
+                <button class="start-game-btn" id="start-game-btn" onclick="startGame()">Start Catching!</button>
+                <div class="basket" id="basket" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- MINI GAME 2: LOVE QUIZ -->
+        <section class="section-card">
+            <h2 class="section-heading">Game 2: How Well Do You Know Us? 💖</h2>
+            
+            <div id="quiz-container">
+                <p id="quiz-question" style="font-size: 1.1rem; margin-bottom: 20px; font-weight: 600;"></p>
+                <div id="quiz-options"></div>
+            </div>
+        </section>
+
+        <!-- FINAL ROMANTIC MESSAGE -->
+        <section class="section-card" style="text-align: center;">
+            <h2 class="section-heading">To My Future Wifey</h2>
+            <p style="font-size: 1.1rem; color: var(--text-light); line-height: 1.8; margin-bottom: 20px;">
+                Gungun, life with you is a beautiful ride filled with travel dreams, late-night momo cravings, and endless laughter. Thank you for coming back into my life and choosing us. Happy Girlfriend Day, my Buggu, my Jaanu, my forever.
+            </p>
+            <div style="font-family: var(--font-script); font-size: 3rem; color: var(--accent-rose);">
+                I Love You Forever ❤️
+            </div>
+        </section>
+
+        <footer>
+            Crafted with all my heart for <span>Gungun</span> | Happy Girlfriend Day!
+        </footer>
+
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // --- 1. OPEN WEBSITE ANIMATION ---
+        function openWebsite() {
+            const intro = document.getElementById('intro-screen');
+            const main = document.getElementById('main-content');
+            
+            // Trigger Confetti
+            confetti({
+                particleCount: 120,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            intro.style.transform = 'translateY(-100%)';
+            intro.style.opacity = '0';
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                main.style.opacity = '1';
+            }, 1000);
+        }
+
+        // --- 2. CATCH THE MOMOS GAME ---
+        const gameContainer = document.getElementById('game-canvas-container');
+        const basket = document.getElementById('basket');
+        const scoreDisplay = document.getElementById('score-display');
+        const startBtn = document.getElementById('start-game-btn');
+        
+        let score = 0;
+        let gameActive = false;
+        let basketX = 0;
+        let gameInterval, spawnInterval;
+
+        function startGame() {
+            score = 0;
+            gameActive = true;
+            scoreDisplay.innerText = "Momos Caught: " + score;
+            startBtn.style.display = 'none';
+            basket.style.display = 'block';
+            
+            basketX = gameContainer.offsetWidth / 2 - 40;
+            basket.style.left = basketX + 'px';
+
+            // Controls
+            gameContainer.addEventListener('mousemove', moveBasket);
+            gameContainer.addEventListener('touchmove', moveBasketTouch);
+
+            spawnInterval = setInterval(spawnMomo, 800);
+        }
+
+        function moveBasket(e) {
+            const rect = gameContainer.getBoundingClientRect();
+            basketX = e.clientX - rect.left - 40;
+            clampAndMoveBasket();
+        }
+
+        function moveBasketTouch(e) {
+            const rect = gameContainer.getBoundingClientRect();
+            basketX = e.touches[0].clientX - rect.left - 40;
+            clampAndMoveBasket();
+        }
+
+        function clampAndMoveBasket() {
+            if (basketX < 0) basketX = 0;
+            if (basketX > gameContainer.offsetWidth - 80) basketX = gameContainer.offsetWidth - 80;
+            basket.style.left = basketX + 'px';
+        }
+
+        function spawnMomo() {
+            if (!gameActive) return;
+            const momo = document.createElement('div');
+            momo.classList.add('momo-item');
+            momo.innerText = '🥟';
+            momo.style.left = Math.random() * (gameContainer.offsetWidth - 30) + 'px';
+            momo.style.top = '0px';
+            gameContainer.appendChild(momo);
+
+            let top = 0;
+            const fallInterval = setInterval(() => {
+                if (!gameActive) {
+                    clearInterval(fallInterval);
+                    momo.remove();
+                    return;
+                }
+                top += 4;
+                momo.style.top = top + 'px';
+
+                // Check Catch Collision
+                if (top >= gameContainer.offsetHeight - 45 && top <= gameContainer.offsetHeight - 15) {
+                    const momoX = parseFloat(momo.style.left);
+                    if (momoX >= basketX - 20 && momoX <= basketX + 80) {
+                        score++;
+                        scoreDisplay.innerText = "Momos Caught: " + score;
+                        clearInterval(fallInterval);
+                        momo.remove();
+
+                        if(score === 10) {
+                            endGame();
+                        }
+                    }
+                }
+
+                if (top > gameContainer.offsetHeight) {
+                    clearInterval(fallInterval);
+                    momo.remove();
+                }
+            }, 20);
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(spawnInterval);
+            basket.style.display = 'none';
+            startBtn.style.display = 'block';
+            startBtn.innerText = "You Won My Heart Again! Play Again?";
+            confetti({ particleCount: 100, spread: 60, origin: { y: 0.7 } });
+        }
+
+        // --- 3. LOVE QUIZ GAME ---
+        const quizData = [
+            {
+                question: "What is your absolute favorite color to wear?",
+                options: ["Pink", "Pitch Black 🖤", "Red", "White"],
+                correct: 1
+            },
+            {
+                question: "What food can turn any bad day into a good one for you?",
+                options: ["Pizza", "Burgers", "Hot Piping Momos 🥟", "Pasta"],
+                correct: 2
+            },
+            {
+                question: "When is our official Anniversary date?",
+                options: ["11 December 2024 ❤️", "14 February 2024", "01 January 2025", "10 November 2024"],
+                correct: 0
+            },
+            {
+                question: "Who fell in love first in our story?",
+                options: ["You did!", "Me first, then you confessed! 💕", "It happened at the exact same second", "Neither, it was magic"],
+                correct: 1
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        function loadQuiz() {
+            const q = quizData[currentQuizIndex];
+            document.getElementById('quiz-question').innerText = `Q${currentQuizIndex + 1}: ${q.question}`;
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('div');
+                btn.classList.add('quiz-option');
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(btn, idx === q.correct);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(element, isCorrect) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                confetti({ particleCount: 50, spread: 50, origin: { y: 0.8 } });
+                setTimeout(() => {
+                    currentQuizIndex++;
+                    if (currentQuizIndex < quizData.length) {
+                        loadQuiz();
+                    } else {
+                        document.getElementById('quiz-container').innerHTML = `
+                            <div style="text-align:center; padding: 20px;">
+                                <h3 style="color: var(--accent-gold); font-family: var(--font-serif); font-size: 1.5rem;">Score: 100% Correct! 🎉</h3>
+                                <p style="margin-top: 10px; color: var(--text-muted);">You know our love story by heart, my Future Wifey!</p>
+                            </div>
+                        `;
+                    }
+                }, 1000);
+            } else {
+                element.classList.add('wrong');
+            }
+        }
+
+        // Initialize Quiz on Load
+        loadQuiz();
+    </script>
+</body>
+</html>
